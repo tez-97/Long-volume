@@ -1,0 +1,43 @@
+/* The left controls are a flex row, so growing the volume area fills whatever
+   space the time and chapter labels leave free. */
+.ytp-left-controls > .ytp-volume-area {
+  flex: 0 0 auto;
+  transition: flex-grow 0.2s cubic-bezier(0.05, 0, 0, 1);
+}
+
+.ytp-volume-slider-active .ytp-left-controls > .ytp-volume-area {
+  flex-grow: 1;
+}
+
+.ytp-volume-slider-active .ytp-volume-area > .ytp-volume-panel {
+  flex: 1 0 auto;
+}
+
+/* YouTube writes an inline `left` that assumes a fixed-width bar.
+   --lvb-level (0 to 1) is set by volume-bar.js. */
+.ytp-volume-area .ytp-volume-slider-handle {
+  left: calc(var(--lvb-level, 1) * 100%) !important;
+  transform: translateX(calc(var(--lvb-level, 1) * -100%));
+}
+
+/* The filled and unfilled tracks hang off the handle and are clipped by the
+   slider, so they only need to be longer than any possible bar. */
+.ytp-volume-area .ytp-volume-slider-handle::before,
+.ytp-volume-area .ytp-volume-slider-handle::after {
+  width: 10000px !important;
+}
+
+.ytp-volume-area .ytp-volume-slider-handle::before {
+  left: auto !important;
+  right: 50%;
+}
+
+.ytp-volume-area .ytp-volume-slider-handle::after {
+  left: 50% !important;
+}
+
+/* In fullscreen the "more videos" button sits in the middle of the controls and
+   would cover the bar, so hide it while the bar is open. */
+.ytp-chrome-bottom.ytp-volume-slider-active ~ .ytp-fullscreen-grid .ytp-fullscreen-grid-buttons-container {
+  visibility: hidden;
+}

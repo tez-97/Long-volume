@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Longer Volume Bar for YouTube",
+  "version": "0.1.0",
+  "description": "Stretches YouTube's volume bar across the free space in the player controls.",
+  "minimum_chrome_version": "111",
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "css": ["volume-bar.css"],
+      "js": ["volume-bar.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}
