@@ -26,3 +26,7 @@ Requires Chrome 111 or newer, or a Chromium browser based on it.
   because it would cover it.
 - The extension collects no data and makes no network requests.
 - It relies on YouTube's player markup, so a YouTube redesign may break it.
+
+## License
+
+[MIT](LICENSE)
